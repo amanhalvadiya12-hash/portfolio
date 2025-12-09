@@ -1,0 +1,45 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>User Information Form with Validation</title> 
+<style> body { font-family: Arial, sans-serif; background-color: #f0f8ff; padding: 20px; 
+} form { background-color: #e6f2ff; padding: 20px; width: 400px; border-radius: 10px; box-shadow: 2px 2px 10px #aaa; 
+} label { display: block; margin-top: 10px; font-weight: bold; 
+} input, textarea { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; 
+} input[type="submit"] { width: auto; background-color: #003366; color: white; border: none; margin-top: 15px; cursor: pointer; 
+} input[type="submit"]:hover { background-color: #0055aa; 
+} .error { color: red; font-size: 14px; 
+} 
+</style> <script> function validateForm() { // Get form values var name = document.forms["userForm"]["name"].value.trim(); var age = document.forms["userForm"]["age"].value.trim(); var address = document.forms["userForm"]["address"].value.trim(); var subject = document.forms["userForm"]["subject"].value.trim(); var movie = document.forms["userForm"]["movie"].value.trim(); var singer = document.forms["userForm"]["singer"].value.trim(); 
+// Validate Name if(name === "") { alert("Name must be filled out."); return false; 
+} 
+// Validate Age age = Number(age); if(isNaN(age) || age < 1 || age > 150) { alert("Age must be a number between 1 and 150."); return false; 
+} 
+// Validate Address if(address === "") { alert("Address must be filled out."); return false; 
+} 
+// Optional: validate other fields if(subject === "") { alert("Please enter your favorite subject."); return false; 
+} 
+if(movie === "") { alert("Please enter your favorite movie."); return false; 
+} if(singer === "") { alert("Please enter your favorite singer."); return false; 
+} 
+// All validations passed alert("Form submitted successfully!"); return true; } 
+</script> 
+</head> 
+<body> 
+<h1>User Information Form with Validation</h1> 
+<form name="userForm" onsubmit="return validateForm();" method="post"> 
+<label for="name">Name:</label> 
+<input type="text" id="name" name="name" placeholder="Enter your name" required> 
+<label for="age">Age:</label> 
+<input type="number" id="age" name="age" placeholder="Enter your age" required> 
+<label for="address">Address:</label> 
+<textarea id="address" name="address" rows="3" placeholder="Enter your address" required></textarea> 
+<label for="subject">Favorite Subject:</label><input type="text" id="subject" name="subject" placeholder="Enter your favorite subject"> 
+<label for="movie">Favorite Movie:</label> 
+<input type="text" id="movie" name="movie" placeholder="Enter your favorite movie"> 
+<label for="singer">Favorite Singer:</label> 
+<input type="text" id="singer" name="singer" placeholder="Enter your favorite singer"> 
+<input type="submit" value="Submit"> 
+</form> 
+</body> 
+</html> 
